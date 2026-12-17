@@ -1,6 +1,6 @@
 # Curated list of AI agent coding tools.
 # Edit this file to add, remove, or retag entries.
-# The daily GitHub Actions run will refresh stars and regenerate README.md.
+# Run `make update` locally to refresh stars and regenerate README.md.
 #
 # owner/repo must be the CURRENT canonical GitHub slug. When a tracked repo is
 # renamed, update it here AND add a key migration in history.go so historical
@@ -55,8 +55,9 @@ agents:
     notes: Upstream recommends SWE-agent/mini-swe-agent instead
   - owner: TabbyML
     repo: tabby
-    description: "Self-hosted, on-premises AI coding assistant and open-source alternative to GitHub Copilot"
+    description: "Archived self-hosted, on-premises AI coding assistant retained for historical significance"
     tags: [self-hosted, editor-plugin, local-models, interactive, community]
+    notes: Archived upstream in 2026; retained for the historical significance of its self-hosted coding-assistant work
   - owner: zed-industries
     repo: zed
     description: "Multiplayer code editor with a built-in agent panel that also hosts external agents over ACP"
@@ -422,8 +423,9 @@ agents:
     tags: [terminal, byo-model, autonomous, review, headless, community]
   - owner: dagger
     repo: container-use
-    description: "MCP server and CLI that gives each coding agent its own container and git branch so several can work in parallel"
+    description: "Archived MCP server and CLI for isolated coding-agent environments"
     tags: [terminal, orchestration, mcp, community]
+    notes: Archived upstream in December 2026; retained as a notable isolated-environment approach for coding agents
   - owner: gastownhall
     repo: beads
     description: "CLI issue tracker that gives coding agents a persistent dependency graph of tasks for long-horizon work"
