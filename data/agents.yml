@@ -446,7 +446,8 @@ agents:
     repo: copilot.lua
     description: "Lua rewrite of copilot.vim for Neovim, with a panel, inline suggestions and an API for other plugins"
     tags: [editor-plugin, single-vendor, interactive, community]
-  - owner: milanglacier
-    repo: minuet-ai.nvim
-    description: "Neovim plugin for as-you-type code completion from cloud LLMs or local llama.cpp and Ollama servers"
-    tags: [editor-plugin, byo-model, local-models, interactive, community]
+  - owner: mksglu
+    repo: context-mode
+    description: "Local coding-agent plugin that keeps tool output searchable outside context with sandboxed execution and SQLite FTS5"
+    tags: [terminal, editor-plugin, mcp, community]
+    notes: "Source-available under Elastic License 2.0 (ELv2); the license restricts hosted or managed services."
