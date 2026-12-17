@@ -205,7 +205,7 @@ func TestFetchStats_GraphQLErrorNamesTheRepo(t *testing.T) {
 func TestFetchStats_DriftWarnings(t *testing.T) {
 	// Renamed and archived repos should not error the run — fetchStats
 	// still succeeds and reports the drift as a warning (checked via
-	// captured stdout) rather than failing the whole daily update.
+	// captured stdout) rather than failing the whole ranking refresh.
 	agents := []Agent{
 		{Owner: "old-owner", Repo: "renamed-repo", Tags: []string{"terminal", "community"}},
 		{Owner: "org", Repo: "archived-repo", Tags: []string{"terminal", "community"}},
@@ -245,7 +245,7 @@ func TestFetchStats_DriftWarnings(t *testing.T) {
 }
 
 // captureStdout redirects os.Stdout for the duration of fn and returns what
-// was written, so the ::warning:: annotations fetchStats emits are assertable.
+// was written, so the warning messages fetchStats emits are assertable.
 func captureStdout(t *testing.T, fn func()) string {
 	t.Helper()
 	r, w, err := os.Pipe()
@@ -313,7 +313,7 @@ func TestFetchStats_StaleWarning(t *testing.T) {
 		t.Fatalf("expected 3 stats, got %d", len(stats))
 	}
 
-	if want := "::warning::repo org/stale has no push in 120 days"; !strings.Contains(logs, want) {
+	if want := "warning: repo org/stale has no push in 120 days"; !strings.Contains(logs, want) {
 		t.Errorf("missing stale warning %q in:\n%s", want, logs)
 	}
 	if strings.Contains(logs, "org/fresh has no push") {
@@ -322,7 +322,7 @@ func TestFetchStats_StaleWarning(t *testing.T) {
 	if strings.Contains(logs, "org/stale-and-archived has no push") {
 		t.Errorf("stale warning duplicates the archived warning:\n%s", logs)
 	}
-	if want := "::warning::repo org/stale-and-archived is archived"; !strings.Contains(logs, want) {
+	if want := "warning: repo org/stale-and-archived is archived"; !strings.Contains(logs, want) {
 		t.Errorf("missing archived warning %q in:\n%s", want, logs)
 	}
 }
@@ -335,7 +335,27 @@ func TestEnforceStarFloor(t *testing.T) {
 		{CanonicalKey: "d/zero", Stars: 0},
 	}
 
+	oldStdout := os.Stdout
+	reader, writer, err := os.Pipe()
+	if err != nil {
+		t.Fatal(err)
+	}
+	os.Stdout = writer
 	got := enforceStarFloor(in)
+	if err := writer.Close(); err != nil {
+		t.Fatal(err)
+	}
+	os.Stdout = oldStdout
+	output, err := io.ReadAll(reader)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if err := reader.Close(); err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(output), "error: repo c/below") || strings.Contains(string(output), "::error::") {
+		t.Errorf("unexpected local refresh diagnostic: %s", output)
+	}
 
 	want := []string{"a/above", "b/exactly"}
 	if len(got) != len(want) {

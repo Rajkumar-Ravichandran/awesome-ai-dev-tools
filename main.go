@@ -19,7 +19,7 @@ const (
 )
 
 // The tool has three modes, deliberately separated so the only step that needs
-// network access and a GITHUB_TOKEN is the one that runs in CI:
+// network access and a GITHUB_TOKEN is the local ranking refresh:
 //
 //	(default)  update — fetch GitHub, refresh history/metadata/README
 //	-build            — render dist/ from committed data, offline

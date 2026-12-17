@@ -82,7 +82,7 @@ func readMetadata(path string) (metadataFile, error) {
 //
 // A repo present in agents.yml but absent from metadata.json is skipped with a
 // warning rather than failing the build. That is the normal state between
-// "contributor adds an entry" and "the next nightly update fetches it", and a
+// "contributor adds an entry" and "the next local update fetches it", and a
 // hard failure there would block every Cloudflare deploy in the meantime.
 func statsFromMetadata(agents []Agent, meta metadataFile) []Stat {
 	stats := make([]Stat, 0, len(agents))
@@ -90,7 +90,7 @@ func statsFromMetadata(agents []Agent, meta metadataFile) []Stat {
 		key := a.Owner + "/" + a.Repo
 		m, ok := meta.Repos[key]
 		if !ok {
-			fmt.Fprintf(os.Stderr, "warning: %s has no entry in metadata yet — omitted from this build; the next updater run will add it\n", key)
+			fmt.Fprintf(os.Stderr, "warning: %s has no entry in metadata yet — omitted from this build; run `make update` to refresh it\n", key)
 			continue
 		}
 		stats = append(stats, Stat{

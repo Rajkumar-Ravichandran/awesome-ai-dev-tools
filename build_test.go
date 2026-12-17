@@ -169,7 +169,7 @@ func TestRunBuild_DeltasAnchoredToFetchTimeNotWallClock(t *testing.T) {
 
 // A newly contributed entry has no metadata until the next update run. The
 // build must degrade to omitting it, not fail — otherwise every deploy is
-// blocked between the PR merge and the nightly refresh.
+// blocked between the PR merge and the next local refresh.
 func TestRunBuild_SkipsEntriesWithoutMetadataYet(t *testing.T) {
 	fetchedAt := time.Date(2026, 9, 16, 22, 10, 0, 0, time.UTC)
 	dir := writeBuildFixture(t, fetchedAt)

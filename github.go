@@ -59,7 +59,7 @@ const repoFields = `
 		isArchived
 	`
 
-// httpClient has a timeout to prevent hung workflow jobs.
+// httpClient has a timeout to prevent a stalled local refresh.
 var httpClient = &http.Client{Timeout: 30 * time.Second}
 
 // graphqlURL is a seam for tests: production always talks to GitHub, but
@@ -124,20 +124,18 @@ func fetchStats(token string, agents []Agent) ([]Stat, error) {
 			lang = node.PrimaryLanguage.Name
 		}
 
-		// Drift detection: surface renames, archival and staleness as GitHub
-		// Actions run annotations so a human notices without polling every
-		// repo by hand.
+		// Report renames, archival, and staleness during a local refresh.
 		canonicalKey := a.Owner + "/" + a.Repo
 		if node.NameWithOwner != "" && !strings.EqualFold(node.NameWithOwner, canonicalKey) {
-			fmt.Printf("::warning::repo %s renamed to %s — update data/agents.yml and add a canonicalKeyMigrations entry\n", canonicalKey, node.NameWithOwner)
+			fmt.Printf("warning: repo %s renamed to %s — update data/agents.yml and add a canonicalKeyMigrations entry\n", canonicalKey, node.NameWithOwner)
 		}
 		switch {
 		case node.IsArchived:
 			// Archived already implies no further pushes; one warning is enough.
-			fmt.Printf("::warning::repo %s is archived — consider removing or annotating\n", canonicalKey)
+			fmt.Printf("warning: repo %s is archived — consider removing or annotating\n", canonicalKey)
 		case !node.PushedAt.IsZero() && timeNow().Sub(node.PushedAt) > staleWarnAfter:
 			days := int(timeNow().Sub(node.PushedAt).Hours() / 24)
-			fmt.Printf("::warning::repo %s has no push in %d days — review against the maintenance criterion\n", canonicalKey, days)
+			fmt.Printf("warning: repo %s has no push in %d days — review against the maintenance criterion\n", canonicalKey, days)
 		}
 
 		desc := node.Description
@@ -290,15 +288,15 @@ func doWithRetry(token string, body []byte) ([]byte, int, error) {
 	return nil, 0, fmt.Errorf("all %d attempts failed; last error: %w", maxRetries, lastErr)
 }
 
-// enforceStarFloor drops entries below minStars and annotates each one as a run
+// enforceStarFloor drops entries below minStars and reports each one as a run
 // error. Dropping rather than failing the run keeps one below-floor entry from
-// blocking the refresh of every other repo, while the ::error:: annotation
-// makes the removal impossible to miss in the Actions log.
+// blocking the refresh of every other repo, while the error message makes the
+// removal visible in terminal output.
 func enforceStarFloor(stats []Stat) []Stat {
 	kept := make([]Stat, 0, len(stats))
 	for _, s := range stats {
 		if s.Stars < minStars {
-			fmt.Printf("::error::repo %s has %d stars, below the %d minimum — dropped from the ranking; remove its entry from data/agents.yml\n", s.CanonicalKey, s.Stars, minStars)
+			fmt.Printf("error: repo %s has %d stars, below the %d minimum — dropped from the ranking; remove its entry from data/agents.yml\n", s.CanonicalKey, s.Stars, minStars)
 			continue
 		}
 		kept = append(kept, s)

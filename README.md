@@ -2,9 +2,8 @@
 
 # 🏆 Top 100 AI Dev Tools
 
-**The most-starred open-source AI coding agents and developer tools, re-ranked every day.**
+**A curated ranking of open-source AI coding agents and developer tools by GitHub stars.**
 
-[![Update rankings](https://github.com/tiennm99/awesome-ai-dev-tools/actions/workflows/update.yml/badge.svg)](https://github.com/tiennm99/awesome-ai-dev-tools/actions/workflows/update.yml)
 [![Tools tracked](https://img.shields.io/badge/tools-100-blue)](#-the-ranking)
 [![License](https://img.shields.io/badge/license-Apache--2.0-green)](LICENSE)
 
@@ -138,7 +137,7 @@ Every tool here is open source, actively maintained, and has at least 1,000 GitH
 ## ⚙️ How it works
 
 1. `data/agents.yml` is the curated source list.
-2. A daily GitHub Actions workflow (`.github/workflows/update.yml`) runs the Go updater.
+2. A maintainer runs `make update` locally when a new ranking snapshot is needed.
 3. The updater fetches live repo metadata via the GitHub GraphQL API in one batched query.
 4. Star counts are appended to `data/history.jsonl`, one line per day kept for a year, for the 7-day deltas and star-history charts.
 5. This `README.md` and `data/metadata.json` are regenerated and committed back to the repo.
@@ -150,7 +149,7 @@ Every tool here is open source, actively maintained, and has at least 1,000 GitH
 
 1. **A developer tool built around AI** — something a developer uses to build software, where an LLM is central to what it does. That covers agents that write, edit, or review code; agent development environments that run and coordinate them; and AI-assisted editors, terminals, and review tools. Libraries, SDKs, model weights, and prompt or skill collections are out of scope — this list ranks tools you *use*, not building blocks you *import*. General-purpose assistants and multi-agent "digital workforce" apps are out as well, even when one of their agents can write code — the tool itself has to be aimed at building software.
 2. **At least 1,000 GitHub stars** — a hard floor, enforced by the updater. An entry below it is dropped from the ranking automatically, so the threshold is never waived for an individual entry.
-3. **Open source and actively maintained** — no push in **6 months** means the entry is dropped. The daily run flags anything past **3 months** for review, so the ranking reflects tools people can actually use today.
+3. **Open source and actively maintained** — no push in **6 months** means the entry is dropped. A ranking refresh flags entries with no push in **3 months** for review.
 
 Archived or abandoned repos are kept only when they are historically significant, and are marked as such in [`data/agents.yml`](data/agents.yml).
 
@@ -176,9 +175,9 @@ agents:
 
 Apply a tag only when the repo's own README, docs, or topics back it up. See [`docs/CONTRIBUTING.md`](docs/CONTRIBUTING.md) for what each tag means.
 
-Open a PR. The next daily run picks it up automatically.
+Open a PR. After review and merge, a maintainer runs the local refresh command to update stars and metadata.
 
-PRs are validated automatically by CI (`go run . -check`): owner/repo must be non-empty and look like a real GitHub slug, every tag must come from the vocabulary above with at least one surface tag and at most one origin tag, an optional `description` must be one line of at most 140 characters without `|`, and duplicates (case-insensitive) are rejected.
+Before opening a PR, run `make test` locally. It checks owner/repo slugs, tag vocabulary, descriptions, duplicates, tests, and the site build.
 
 ## 📄 License
 

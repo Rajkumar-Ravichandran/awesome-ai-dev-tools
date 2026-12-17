@@ -14,7 +14,7 @@ import (
 //
 // Splitting this out from the update step also means a pure curation change
 // (retagging an entry, editing a note) republishes immediately on push,
-// reusing the last fetched star figures instead of waiting for the nightly run.
+// reusing the last fetched star figures until the next local refresh.
 func runBuild(agentsPath, metadataPath, historyPath, siteDir, distDir string) error {
 	agents, err := loadAgents(agentsPath)
 	if err != nil {
@@ -40,7 +40,7 @@ func runBuild(agentsPath, metadataPath, historyPath, siteDir, distDir string) er
 
 	// Anchor the delta windows to when the data was fetched, not to wall clock.
 	// A rebuild triggered days later (a docs push, a manual redeploy) must show
-	// the same "Δ7d" the nightly run computed, not a window silently slid
+	// the same "Δ7d" the refresh computed, not a window silently slid
 	// forward past its slack allowance.
 	current := Snapshot{
 		Date:  meta.FetchedAt.UTC().Format("2006-01-02"),
