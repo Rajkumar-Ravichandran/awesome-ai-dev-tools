@@ -3,6 +3,7 @@ package main
 import (
 	"encoding/json"
 	"os"
+	"strings"
 	"testing"
 	"time"
 )
@@ -115,10 +116,24 @@ func TestWriteSiteData_JSONShapeAndDeltaFields(t *testing.T) {
 	if !ok {
 		t.Fatalf("expected row to be an object, got %T", rows[0])
 	}
-	for _, key := range []string{"key", "nameWithOwner", "url", "stars", "delta7d", "hasDelta", "delta30d", "hasDelta30", "language", "pushedAt", "description", "tags", "archived"} {
+	for _, key := range []string{"key", "nameWithOwner", "url", "stars", "delta7d", "hasDelta", "delta30d", "hasDelta30", "language", "pushedAt", "description", "tags", "notes", "archived"} {
 		if _, ok := firstRow[key]; !ok {
 			t.Errorf("expected JSON field %q in row, got keys: %v", key, mapKeys(firstRow))
 		}
+	}
+}
+
+func TestDashboardMetadataDoesNotClaimScheduledRefreshes(t *testing.T) {
+	raw, err := os.ReadFile("site/index.html")
+	if err != nil {
+		t.Fatalf("ReadFile dashboard: %v", err)
+	}
+	content := string(raw)
+	if strings.Contains(strings.ToLower(content), "daily-refreshed") {
+		t.Fatal("dashboard metadata must not claim an automated daily refresh")
+	}
+	if !strings.Contains(content, "Maintainer-refreshed ranking") {
+		t.Fatal("dashboard metadata must describe the maintainer-run refresh cadence")
 	}
 }
 
