@@ -61,11 +61,10 @@ built to do, not by the widest thing it can be pointed at.
 ### The star floor is hard
 
 **1,000 stars minimum.** This is not a judgement call and is not waived for
-individual entries, however good the tool is. The updater enforces it: any entry
-below the floor is dropped from the ranking and reported as an `::error::` in the
-Actions log (`enforceStarFloor` in `github.go`). Because star counts require the
-API, `go run . -check` cannot catch this offline — a below-floor entry passes CI
-and is then dropped by the next daily run, so check the count before opening a PR.
+individual entries, however good the tool is. The online updater enforces it:
+any entry below the floor is dropped from the ranking. Because star counts
+require the API, `go run . -check` cannot catch this offline. Check the count
+before opening a PR.
 
 ### The list holds about 100 entries
 
@@ -77,7 +76,7 @@ or a near-duplicate of a stronger tool. A removed entry's star history stays
 in `data/history.jsonl` until it ages out of the one-year retention window.
 
 Maintenance requirements apply to every entry equally: no push in 6 months means
-removal, and the daily run warns past 3 months.
+removal, and a ranking refresh warns past 3 months.
 
 ## Tag Vocabulary
 
@@ -137,13 +136,13 @@ say nothing about choosing the tool. GitHub topics are a drafting aid only —
 
 ## Handling Duplicates and Changes
 
-**Duplicate repos:** CI rejects them. `go run . -check` fails on a case-insensitive `owner/repo` match, so a duplicate never reaches a daily run. It also rejects unknown tags, a repeated tag, an entry with no surface tag, two origin tags, and any leftover `category:` key.
+**Duplicate repos:** `go run . -check` fails on a case-insensitive `owner/repo` match. It also rejects unknown tags, a repeated tag, an entry with no surface tag, two origin tags, and any leftover `category:` key.
 
-**Renamed repos:** GitHub redirects the old slug, so the updater keeps working — it prints a `::warning::` naming the new slug. Update `owner`/`repo` in `data/agents.yml` to the new slug and add the old key to `canonicalKeyMigrations` in `history.go`, or the repo's star history detaches and its deltas show `—`.
+**Renamed repos:** GitHub redirects the old slug, so the updater keeps working — it prints a warning naming the new slug. Update `owner`/`repo` in `data/agents.yml` to the new slug and add the old key to `canonicalKeyMigrations` in `history.go`, or the repo's star history detaches and its deltas show `—`.
 
 **Deprecation:** To remove an agent, delete its entry from `data/agents.yml`. The next run drops it from the README; its history stays in `data/history.jsonl` for up to a year (`historyRetentionDays` in `history.go`), so re-adding the entry within that time restores its star chart.
 
-**Staleness:** An entry with no push in **6 months** is dropped. Past **3 months** the updater prints a `::warning::` naming the repo and its days idle, so the daily run surfaces candidates without anyone auditing the list by hand. Removal stays a human decision: a repo can go quiet between releases, and a historically significant one (`gpt-engineer`) is kept with a `notes` marker instead.
+**Staleness:** An entry with no push in **6 months** is dropped. Past **3 months** the updater reports the repo and its days idle during a refresh. Removal stays a human decision: a repo can go quiet between releases, and a historically significant one (`gpt-engineer`) is kept with a `notes` marker instead.
 A repo the maintainers have **archived or declared deprecated** is different: it will never
 be pushed again, so it is removed without waiting out the 6 months unless it earns the same
 historical-significance exception.
@@ -151,9 +150,9 @@ historical-significance exception.
 ## PR Review
 
 - Keep PRs to changes in `data/agents.yml` only (do not edit `README.md` or `data/history.jsonl`)
-- The daily GitHub Actions workflow (runs at 00:00 UTC) picks up merged PRs automatically
-- No manual review required; the updater regenerates the README after your PR merges
+- A maintainer reviews and merges changes to `data/agents.yml`.
+- A maintainer runs the local refresh command after merge to update ranking data.
 
 For local testing before opening a PR, see [LOCAL_DEV.md](./LOCAL_DEV.md). A tag
-or note change needs only `make build` — no GitHub token. `make test` runs
-everything CI will.
+or note change needs only `make build` — no GitHub token. Run `make test`
+locally before you push.

@@ -2,8 +2,8 @@
 #
 # These are thin wrappers over the Go tool — `make build` is exactly
 # `go run . -build`. The wrapping earns its keep for the targets Go alone
-# cannot express (serve, test, clean) and for not having to remember which
-# steps need a GITHUB_TOKEN and which do not.
+# cannot express (serve, test, clean) and for documenting which steps need
+# a GITHUB_TOKEN.
 
 DIST ?= dist
 PORT ?= 8080
@@ -43,7 +43,7 @@ serve: build ## Build, then preview the dashboard locally (override with PORT=)
 	@echo "Serving $(DIST)/ at http://localhost:$(PORT) — Ctrl-C to stop"
 	@python3 -m http.server $(PORT) -d $(DIST)
 
-test: ## Run everything CI runs (vet, tests, check, build)
+test: ## Run all local checks (vet, tests, check, build)
 	go vet ./...
 	go test ./...
 	go run . -check
@@ -54,7 +54,7 @@ fmt: ## Format the Go sources
 
 lint: ## Run golangci-lint if it is installed
 	@command -v golangci-lint >/dev/null || { \
-		echo "golangci-lint not installed — CI runs it regardless."; \
+		echo "golangci-lint not installed."; \
 		echo "Install: https://golangci-lint.run/welcome/install/"; \
 		exit 1; \
 	}

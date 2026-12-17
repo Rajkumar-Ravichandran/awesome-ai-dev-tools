@@ -4,19 +4,20 @@
 
 - Go 1.23 or later
 - `make` (optional — every target is a one-line wrapper you can run by hand)
-- A GitHub personal access token (PAT), for the update step only
+- GitHub CLI authenticated with access to public repository metadata
 
 Run `make` with no arguments to list the available targets.
 
-## Getting a GitHub Token
+## GitHub CLI authentication
 
-1. Go to [https://github.com/settings/tokens](https://github.com/settings/tokens)
-2. Click "Generate new token" → "Generate new token (classic)"
-3. Give it a name (e.g., "awesome-ai-dev-tools")
-4. Select scope: **`public_repo`** (needed to read public repo metadata)
-5. Click "Generate token" and copy the value
+Check that GitHub CLI is authenticated:
 
-The updater reads public repos only; `public_repo` scope is sufficient and safe.
+```bash
+gh auth status
+```
+
+The updater reads public repository metadata. Pass the existing CLI token to the
+single refresh command. Do not copy a token into a file or shell history.
 
 ## The two steps
 
@@ -26,8 +27,7 @@ needs a token. See [DEPLOY.md](./DEPLOY.md) for why.
 ### Update (needs a token, hits the network)
 
 ```bash
-export GITHUB_TOKEN=ghp_your_token_here
-make update          # or: go run .
+GITHUB_TOKEN="$(gh auth token)" make update
 ```
 
 This will:
@@ -64,7 +64,7 @@ make check           # or: go run . -check
 
 ### Before pushing
 
-`make test` runs what CI runs — vet, tests, `-check` and `-build`:
+`make test` runs vet, tests, `-check`, and `-build` locally:
 
 ```bash
 make test

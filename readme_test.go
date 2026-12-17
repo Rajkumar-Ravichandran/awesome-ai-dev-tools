@@ -122,6 +122,32 @@ func TestSanitizeCell(t *testing.T) {
 	}
 }
 
+func TestReadmeTemplateUsesManualRefreshInstructions(t *testing.T) {
+	template, err := os.ReadFile("templates/readme.tmpl")
+	if err != nil {
+		t.Fatal(err)
+	}
+	content := string(template)
+	for _, required := range []string{
+		"A maintainer runs `make update` locally",
+		"a maintainer runs the local refresh command",
+		"Before opening a PR, run `make test` locally",
+	} {
+		if !strings.Contains(content, required) {
+			t.Errorf("README template is missing %q", required)
+		}
+	}
+	for _, removed := range []string{
+		"actions/workflows/update.yml",
+		"daily GitHub Actions workflow",
+		"The next daily run picks it up automatically",
+	} {
+		if strings.Contains(content, removed) {
+			t.Errorf("README template still contains %q", removed)
+		}
+	}
+}
+
 func TestRenderReadme_TableRowsAndCallout(t *testing.T) {
 	fixed := time.Date(2026, 9, 11, 3, 39, 0, 0, time.UTC)
 	orig := timeNow
