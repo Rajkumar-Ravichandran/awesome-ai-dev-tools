@@ -27,6 +27,13 @@ func withGraphQLURL(t *testing.T, srv *httptest.Server) {
 	t.Cleanup(func() { graphqlURL = orig })
 }
 
+func withoutRetryDelay(t *testing.T) {
+	t.Helper()
+	original := retryBackoff
+	retryBackoff = []time.Duration{0, 0}
+	t.Cleanup(func() { retryBackoff = original })
+}
+
 func readGraphQLQuery(t *testing.T, r *http.Request) string {
 	t.Helper()
 	body, err := io.ReadAll(r.Body)
@@ -43,6 +50,7 @@ func readGraphQLQuery(t *testing.T, r *http.Request) string {
 }
 
 func TestFetchStats_ChunkingHappyPath(t *testing.T) {
+	withoutRetryDelay(t)
 	// 55 agents forces 2 chunks (50 + 5) — chunk-boundary code has zero
 	// production coverage today (only 29 agents exist), so this is the
 	// first exercise of the alias-offset math across a chunk boundary.
@@ -131,6 +139,7 @@ func TestFetchStats_ChunkingHappyPath(t *testing.T) {
 }
 
 func TestFetchStats_MissingNodeNamesTheRepo(t *testing.T) {
+	withoutRetryDelay(t)
 	agents := []Agent{
 		{Owner: "foo", Repo: "bar0", Tags: []string{"terminal", "community"}},
 		{Owner: "foo", Repo: "bar1", Tags: []string{"terminal", "community"}},
@@ -168,6 +177,7 @@ func TestFetchStats_MissingNodeNamesTheRepo(t *testing.T) {
 }
 
 func TestFetchStats_GraphQLErrorNamesTheRepo(t *testing.T) {
+	withoutRetryDelay(t)
 	agents := []Agent{
 		{Owner: "foo", Repo: "bar0", Tags: []string{"terminal", "community"}},
 		{Owner: "foo", Repo: "bar1", Tags: []string{"terminal", "community"}},
@@ -202,7 +212,57 @@ func TestFetchStats_GraphQLErrorNamesTheRepo(t *testing.T) {
 	}
 }
 
+func TestDoWithRetry_RecoversAfterTransientHTTPFailure(t *testing.T) {
+	withoutRetryDelay(t)
+	var attempts int
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		attempts++
+		if attempts == 1 {
+			http.Error(w, "temporary outage", http.StatusServiceUnavailable)
+			return
+		}
+		w.WriteHeader(http.StatusOK)
+		_, _ = io.WriteString(w, `{"data":{}}`)
+	}))
+	defer srv.Close()
+	withGraphQLURL(t, srv)
+
+	body, status, err := doWithRetry("test-token", []byte(`{"query":"query {}"}`))
+	if err != nil {
+		t.Fatalf("doWithRetry: %v", err)
+	}
+	if attempts != 2 {
+		t.Fatalf("expected 2 attempts, got %d", attempts)
+	}
+	if status != http.StatusOK || string(body) != `{"data":{}}` {
+		t.Fatalf("unexpected response: status=%d body=%s", status, body)
+	}
+}
+
+func TestDoWithRetry_StopsAfterRetryLimit(t *testing.T) {
+	withoutRetryDelay(t)
+	var attempts int
+	srv := httptest.NewServer(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		attempts++
+		http.Error(w, "temporary outage", http.StatusBadGateway)
+	}))
+	defer srv.Close()
+	withGraphQLURL(t, srv)
+
+	_, _, err := doWithRetry("test-token", []byte(`{"query":"query {}"}`))
+	if err == nil {
+		t.Fatal("expected exhausted retries to return an error")
+	}
+	if attempts != maxRetries {
+		t.Fatalf("expected %d attempts, got %d", maxRetries, attempts)
+	}
+	if !strings.Contains(err.Error(), "all 3 attempts failed") {
+		t.Fatalf("error should include retry limit, got %v", err)
+	}
+}
+
 func TestFetchStats_DriftWarnings(t *testing.T) {
+	withoutRetryDelay(t)
 	// Renamed and archived repos should not error the run — fetchStats
 	// still succeeds and reports the drift as a warning (checked via
 	// captured stdout) rather than failing the whole ranking refresh.

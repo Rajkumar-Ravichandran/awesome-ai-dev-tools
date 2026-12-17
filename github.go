@@ -84,10 +84,11 @@ const minStars = 1000
 // chunkSize is the max aliases per GraphQL request (GitHub node-limit safety margin).
 const chunkSize = 50
 
-// maxRetries and retry backoff for transient HTTP/network errors.
+// maxRetries is the attempt count for transient HTTP/network errors.
 const maxRetries = 3
 
-var retryBackoff = []time.Duration{2 * time.Second, 4 * time.Second, 8 * time.Second}
+// retryBackoff is injectable so tests can verify retries without waiting.
+var retryBackoff = []time.Duration{2 * time.Second, 4 * time.Second}
 
 // fetchStats queries GitHub GraphQL in chunks of up to chunkSize repos per
 // request. Returns an error if any GraphQL errors are present OR if any
@@ -249,8 +250,12 @@ func doWithRetry(token string, body []byte) ([]byte, int, error) {
 	var lastErr error
 	for attempt := 0; attempt < maxRetries; attempt++ {
 		if attempt > 0 {
-			log.Printf("retry attempt %d after %v: %v", attempt, retryBackoff[attempt-1], lastErr)
-			time.Sleep(retryBackoff[attempt-1])
+			backoff := 2 * time.Second
+			if attempt-1 < len(retryBackoff) {
+				backoff = retryBackoff[attempt-1]
+			}
+			log.Printf("retry attempt %d after %v: %v", attempt, backoff, lastErr)
+			time.Sleep(backoff)
 		}
 
 		req, err := http.NewRequest("POST", graphqlURL, bytes.NewReader(body))
