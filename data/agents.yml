@@ -352,10 +352,10 @@ agents:
     repo: llama.vscode
     description: "VS Code extension from the llama.cpp project for local code completion, chat, and agentic coding"
     tags: [editor-plugin, local-models, interactive, community]
-  - owner: magiksoft
-    repo: aider-desk
-    description: "Desktop app for AI-assisted development built on Aider and its own agent, with git worktrees and MCP"
-    tags: [desktop, byo-model, local-models, interactive, mcp, community]
+  - owner: openai
+    repo: codex-security
+    description: "Application security CLI and TypeScript SDK that uses Codex to find, validate, and fix code vulnerabilities"
+    tags: [terminal, single-vendor, review, headless, vendor]
   - owner: microsoft
     repo: intelligent-terminal
     description: "Windows Terminal fork that runs ACP-compatible coding agents, GitHub Copilot by default, beside your shells"
