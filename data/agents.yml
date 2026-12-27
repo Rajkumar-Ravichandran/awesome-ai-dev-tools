@@ -12,11 +12,6 @@
 # docs/CONTRIBUTING.md; `go run . -check` rejects anything outside it.
 
 agents:
-  - owner: Aider-AI
-    repo: aider
-    description: "Terminal pair-programming tool that maps your codebase and edits it with cloud or local LLMs"
-    tags: [terminal, byo-model, local-models, interactive, community]
-    notes: No push since May 2026; kept for historical significance
   - owner: cline
     repo: cline
     description: "Open-source coding agent for your IDE, terminal, or desktop, with a headless CLI mode for CI"
@@ -83,11 +78,6 @@ agents:
     description: "Agentic development environment built on a terminal, with a built-in coding agent that also runs third-party CLI agents"
     tags: [terminal, desktop, byo-model, interactive, community]
     notes: Agentic terminal; client open-sourced Apr 2026 (AGPL-3.0)
-  - owner: Pythagora-io
-    repo: gpt-pilot
-    description: "AI developer that builds apps step by step from a spec, the engine behind the Pythagora extension; unmaintained upstream"
-    tags: [terminal, editor-plugin, byo-model, autonomous, community]
-    notes: Unmaintained upstream; kept for historical significance. README carries a notice about malicious telemetry code (2025-08 to 2026-06), since removed
   - owner: QwenLM
     repo: qwen-code
     description: "Open-source terminal coding agent with IDE and desktop integrations that works with hosted or local models"
@@ -138,6 +128,14 @@ agents:
     repo: open-code-review
     description: "AI code review CLI that reads Git diffs and posts line-level comments, pairing deterministic checks with an LLM agent"
     tags: [terminal, byo-model, review, headless, mcp, vendor]
+  - owner: future-agi
+    repo: future-agi
+    description: "Self-hostable platform to trace, evaluate, simulate, and improve AI agents"
+    tags: [web, self-hosted, byo-model, orchestration, vendor]
+  - owner: kalil0321
+    repo: reverse-api-engineer
+    description: "Captures website traffic and uses an AI agent to generate typed API clients"
+    tags: [terminal, byo-model, interactive, autonomous, community]
   - owner: PrimeIntellect-ai
     repo: prime-agent
     description: "Terminal coding and research agent driven from a persistent Python REPL, with subagents and a self-refining harness"
