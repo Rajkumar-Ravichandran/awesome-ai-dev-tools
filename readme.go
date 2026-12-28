@@ -19,6 +19,8 @@ type Row struct {
 	Stars         int
 	Delta7d       int
 	HasDelta      bool
+	PaceChange    PaceChange
+	HasPaceChange bool
 	Language      string
 	PushedAt      string
 	Description   string
@@ -32,11 +34,18 @@ const trendingCount = 5
 // rankMedals labels the top three rows.
 var rankMedals = []string{"🥇", "🥈", "🥉"}
 
-func renderReadme(tmplPath, outPath string, stats []Stat, deltas map[string]int) error {
+func renderReadme(
+	tmplPath string,
+	outPath string,
+	stats []Stat,
+	deltas map[string]int,
+	paceChanges map[string]PaceChange,
+) error {
 	rows := make([]Row, len(stats))
 	for i, s := range stats {
 		// Deltas are keyed by CanonicalKey (owner/repo from agents.yml).
 		delta, has := deltas[s.CanonicalKey]
+		paceChange, hasPaceChange := paceChanges[s.CanonicalKey]
 		label := strconv.Itoa(i + 1)
 		if i < len(rankMedals) {
 			label = rankMedals[i]
@@ -49,6 +58,8 @@ func renderReadme(tmplPath, outPath string, stats []Stat, deltas map[string]int)
 			Stars:         s.Stars,
 			Delta7d:       delta,
 			HasDelta:      has,
+			PaceChange:    paceChange,
+			HasPaceChange: hasPaceChange,
 			Language:      s.Language,
 			PushedAt:      s.PushedAt.Format("2006-01-02"),
 			Description:   sanitizeCell(s.Description),
@@ -79,6 +90,12 @@ func renderReadme(tmplPath, outPath string, stats []Stat, deltas map[string]int)
 				return fmt.Sprintf("%.1fM", float64(n)/1_000_000)
 			}
 		},
+		"formatPaceChange": func(change PaceChange, has bool) string {
+			if !has {
+				return "—"
+			}
+			return fmt.Sprintf("%+.1f stars/day (%dd vs %dd)", change.Delta, change.CurrentDays, change.PreviousDays)
+		},
 	}
 
 	tmpl, err := template.New("").Funcs(funcs).ParseFiles(tmplPath)
@@ -88,12 +105,31 @@ func renderReadme(tmplPath, outPath string, stats []Stat, deltas map[string]int)
 
 	return atomicWriteFile(outPath, func(w io.Writer) error {
 		return tmpl.ExecuteTemplate(w, filepath.Base(tmplPath), map[string]any{
-			"Rows":      rows,
-			"UpdatedAt": timeNow().UTC().Format("2006-01-02 15:04 UTC"),
-			"Total":     len(rows),
-			"Trending":  trending(rows),
+			"Rows":         rows,
+			"UpdatedAt":    timeNow().UTC().Format("2006-01-02 15:04 UTC"),
+			"Total":        len(rows),
+			"Trending":     trending(rows),
+			"Accelerating": accelerating(rows),
 		})
 	})
+}
+
+// accelerating returns the repos with the largest positive change in average
+// daily star gain. Missing observations and flat or slowing rates are omitted.
+func accelerating(rows []Row) []Row {
+	var out []Row
+	for _, row := range rows {
+		if row.HasPaceChange && row.PaceChange.Delta > 0 {
+			out = append(out, row)
+		}
+	}
+	slices.SortStableFunc(out, func(a, b Row) int {
+		return cmp.Compare(b.PaceChange.Delta, a.PaceChange.Delta)
+	})
+	if len(out) > trendingCount {
+		out = out[:trendingCount]
+	}
+	return out
 }
 
 // groupThousands formats a non-negative n with comma thousands separators.

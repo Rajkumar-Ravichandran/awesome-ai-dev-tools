@@ -167,7 +167,8 @@ func TestRenderReadme_TableRowsAndCallout(t *testing.T) {
 	deltas := map[string]int{"org/big": 12345, "org/mid": -3}
 
 	out := t.TempDir() + "/README.md"
-	if err := renderReadme("templates/readme.tmpl", out, stats, deltas); err != nil {
+	paceChanges := map[string]PaceChange{"org/big": {Delta: 1.26, CurrentDays: 8, PreviousDays: 7}}
+	if err := renderReadme("templates/readme.tmpl", out, stats, deltas, paceChanges); err != nil {
 		t.Fatalf("renderReadme: %v", err)
 	}
 	raw, err := os.ReadFile(out)
@@ -180,9 +181,10 @@ func TestRenderReadme_TableRowsAndCallout(t *testing.T) {
 		"Last updated 2026-09-11 03:39 UTC",
 		"tools-3-blue",
 		"| [org/big](https://github.com/org/big) | +12,345 |",
-		"| 🥇 | **[org/big](https://github.com/org/big)** | 1.5M | +12,345 | `terminal` | huge \\| agent |",
-		"| 🥈 | **[org/mid](https://github.com/org/mid)** | 1.2k | -3 | `terminal` | mid agent |",
-		"| 🥉 | **[org/small](https://github.com/org/small)** | 999 | — | `terminal` | small agent |",
+		"| [org/big](https://github.com/org/big) | +1.3 stars/day (8d vs 7d) |",
+		"| 🥇 | **[org/big](https://github.com/org/big)** | 1.5M | +12,345 | +1.3 stars/day (8d vs 7d) | `terminal` | huge \\| agent |",
+		"| 🥈 | **[org/mid](https://github.com/org/mid)** | 1.2k | -3 | — | `terminal` | mid agent |",
+		"| 🥉 | **[org/small](https://github.com/org/small)** | 999 | — | — | `terminal` | small agent |",
 	}
 	for _, w := range want {
 		if !strings.Contains(got, w) {
@@ -205,7 +207,7 @@ func TestRenderReadme_NoDeltasOmitsTrending(t *testing.T) {
 		URL: "https://github.com/org/repo", Stars: 10, PushedAt: fixed, Tags: []string{"terminal", "community"}}}
 
 	out := t.TempDir() + "/README.md"
-	if err := renderReadme("templates/readme.tmpl", out, stats, map[string]int{}); err != nil {
+	if err := renderReadme("templates/readme.tmpl", out, stats, map[string]int{}, nil); err != nil {
 		t.Fatalf("renderReadme: %v", err)
 	}
 	raw, err := os.ReadFile(out)
@@ -222,7 +224,7 @@ func TestRenderReadme_MissingTemplateDoesNotTouchOutput(t *testing.T) {
 	if err := os.WriteFile(out, []byte("previous"), 0o644); err != nil {
 		t.Fatalf("seed file: %v", err)
 	}
-	if err := renderReadme("templates/does-not-exist.tmpl", out, nil, nil); err == nil {
+	if err := renderReadme("templates/does-not-exist.tmpl", out, nil, nil, nil); err == nil {
 		t.Fatal("expected an error for a missing template")
 	}
 	raw, err := os.ReadFile(out)

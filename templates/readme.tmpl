@@ -25,15 +25,27 @@ This ranking covers open-source AI developer tools with at least 1,000 GitHub st
 {{- end }}
 {{- end }}
 
+{{- if .Accelerating }}
+
+## 🚀 Growth pace gains
+
+| Tool | Increase in daily star pace |
+|------|----------------------------:|
+{{- range .Accelerating }}
+| [{{ .NameWithOwner }}]({{ .URL }}) | {{ formatPaceChange .PaceChange .HasPaceChange }} |
+{{- end }}
+{{- end }}
+
 ## 📋 The ranking
 
-| # | Tool | ⭐ Stars | Δ 7d | Runs in | What it is |
-|:-:|------|------:|-----:|---------|------------|
+| # | Tool | ⭐ Stars | Δ 7d | Pace Δ/day | Runs in | What it is |
+|:-:|------|------:|-----:|-----------:|---------|------------|
 {{- range .Rows }}
-| {{ .RankLabel }} | **[{{ .NameWithOwner }}]({{ .URL }})** | {{ formatStars .Stars }} | {{ formatDelta .Delta7d .HasDelta }} | {{ .Surface }} | {{ .Description }} |
+| {{ .RankLabel }} | **[{{ .NameWithOwner }}]({{ .URL }})** | {{ formatStars .Stars }} | {{ formatDelta .Delta7d .HasDelta }} | {{ formatPaceChange .PaceChange .HasPaceChange }} | {{ .Surface }} | {{ .Description }} |
 {{- end }}
 
 <sub>**Δ 7d** is the change in stars over the past 7 days; `—` means the tool has less than 7 days of history here.</sub>
+<sub>**Pace Δ/day** is the change in average daily star gain across two sequential observed intervals. Each interval uses observations 7–9 days apart; the actual lengths are shown in parentheses. Dates and lengths can differ by repo. Positive values mean the pace increased; negative values mean it slowed. This is descriptive, not a forecast. It stays `—` when either interval lacks a suitable observation.</sub>
 
 ---
 
@@ -42,7 +54,7 @@ This ranking covers open-source AI developer tools with at least 1,000 GitHub st
 1. `data/agents.yml` is the curated source list.
 2. A maintainer runs `make update` locally when a new ranking snapshot is needed.
 3. The updater fetches live repo metadata via the GitHub GraphQL API in one batched query.
-4. Star counts are appended to `data/history.jsonl`, one line per day kept for a year, for the 7-day deltas and star-history charts.
+4. Star counts are appended to `data/history.jsonl`, one line per day kept for a year, for the 7-day and 30-day deltas, pace changes, and star-history charts.
 5. This `README.md` and `data/metadata.json` are regenerated and committed back to the repo.
 6. That push triggers Cloudflare Pages, which runs `go run . -build` to render the [dashboard](https://awesome-ai-dev-tools.pages.dev/) from the committed data — no API token needed at build time. See [docs/DEPLOY.md](./docs/DEPLOY.md).
 

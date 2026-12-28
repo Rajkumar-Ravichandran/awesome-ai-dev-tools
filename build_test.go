@@ -58,8 +58,9 @@ func writeBuildFixture(t *testing.T, fetchedAt time.Time) (dir string) {
 	}
 	mustWrite("data/metadata.json", string(raw))
 
-	// Baseline 7 days before fetchedAt (2026-09-09) so deltas resolve.
+	// Baselines 7 and 14 days before fetchedAt so deltas and pace changes resolve.
 	mustWrite("data/history.jsonl", `{"schema":1,"repos":["org/big","org/small"]}
+{"date":"2026-09-02","stars":[4750,1970]}
 {"date":"2026-09-09","stars":[4900,1990]}
 {"date":"2026-09-16","stars":[5000,2000]}
 `)
@@ -130,6 +131,9 @@ func TestRunBuild_JoinsCurationWithMetadataAndCopiesSite(t *testing.T) {
 	if !got.Rows[0].HasDelta || got.Rows[0].Delta7d != 100 {
 		t.Errorf("row0 delta7d: expected +100 from the 2026-09-09 baseline, got hasDelta=%v delta=%d", got.Rows[0].HasDelta, got.Rows[0].Delta7d)
 	}
+	if !got.Rows[0].HasPaceChange || got.Rows[0].PaceChange != -7.1 || got.Rows[0].PaceCurrentDays != 7 || got.Rows[0].PacePreviousDays != 7 {
+		t.Errorf("row0 pace change: expected -7.1 stars/day, got available=%v change=%.1f", got.Rows[0].HasPaceChange, got.Rows[0].PaceChange)
+	}
 	if len(got.Facets) == 0 {
 		t.Error("expected tag facets in the payload")
 	}
@@ -161,6 +165,9 @@ func TestRunBuild_DeltasAnchoredToFetchTimeNotWallClock(t *testing.T) {
 	got := readBuiltSiteData(t, dir)
 	if !got.Rows[0].HasDelta || got.Rows[0].Delta7d != 100 {
 		t.Errorf("delta should be unchanged by a late rebuild, got hasDelta=%v delta=%d", got.Rows[0].HasDelta, got.Rows[0].Delta7d)
+	}
+	if !got.Rows[0].HasPaceChange || got.Rows[0].PaceChange != -7.1 || got.Rows[0].PaceCurrentDays != 7 || got.Rows[0].PacePreviousDays != 7 {
+		t.Errorf("pace change should be unchanged by a late rebuild, got available=%v change=%.1f", got.Rows[0].HasPaceChange, got.Rows[0].PaceChange)
 	}
 	if got.UpdatedAt != "2026-09-16 22:10 UTC" {
 		t.Errorf("UpdatedAt should still report the fetch time, got %q", got.UpdatedAt)

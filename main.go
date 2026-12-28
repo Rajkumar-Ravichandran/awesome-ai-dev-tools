@@ -81,12 +81,19 @@ func run() error {
 		return fmt.Errorf("no agents in %s meet the %d-star minimum", agentsPath, minStars)
 	}
 
-	_, deltas7, _, err := appendHistory(historyPath, stats)
+	history, deltas7, _, err := appendHistory(historyPath, stats)
 	if err != nil {
 		return err
 	}
 
-	if err := renderReadme(readmeTmpl, readmePath, stats, deltas7); err != nil {
+	now := timeNow().UTC()
+	current := Snapshot{Date: now.Format("2006-01-02"), Stars: map[string]int{}}
+	for _, stat := range stats {
+		current.Stars[stat.CanonicalKey] = stat.Stars
+	}
+	paceChanges := computePaceChangesAt(history, current, now, 7, 3)
+
+	if err := renderReadme(readmeTmpl, readmePath, stats, deltas7, paceChanges); err != nil {
 		return err
 	}
 
