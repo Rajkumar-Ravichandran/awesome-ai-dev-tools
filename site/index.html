@@ -4,9 +4,9 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Top 100 AI Dev Tools — Rankings &amp; History</title>
-<meta name="description" content="Maintainer-refreshed ranking of the top 100 open-source AI developer tools — coding agents, ADEs, AI editors and code-review tools — by GitHub stars, with 7-day deltas and star-history charts.">
+<meta name="description" content="Maintainer-refreshed ranking of the top 100 open-source AI developer tools by GitHub stars, with 7-day and 30-day changes, growth pace, and star-history charts.">
 <meta property="og:title" content="Top 100 AI Dev Tools — Rankings &amp; History">
-<meta property="og:description" content="Maintainer-refreshed ranking of the top 100 open-source AI developer tools — coding agents, ADEs, AI editors and code-review tools — by GitHub stars, with 7-day deltas and star-history charts.">
+<meta property="og:description" content="Maintainer-refreshed ranking of the top 100 open-source AI developer tools by GitHub stars, with 7-day and 30-day changes, growth pace, and star-history charts.">
 <meta property="og:url" content="https://awesome-ai-dev-tools.pages.dev/">
 <meta property="og:type" content="website">
 <meta name="theme-color" content="#f8fafc" media="(prefers-color-scheme: light)">
@@ -267,8 +267,8 @@
     thead { display: none; }
     table, tbody, tr, td { display: block; }
     tbody tr {
-      display: grid; grid-template-columns: 2.4rem repeat(3, minmax(0, 1fr)); column-gap: .5rem; row-gap: .4rem;
-      grid-template-areas: "rank repo repo repo" "rank stars d7 d30" "rank lang push push" "rank tags tags tags";
+      display: grid; grid-template-columns: 2.4rem repeat(4, minmax(0, 1fr)); column-gap: .5rem; row-gap: .4rem;
+      grid-template-areas: "rank repo repo repo repo" "rank stars d7 pace d30" "rank lang push push push" "rank tags tags tags tags";
       padding: .8rem .75rem; border-top: 1px solid var(--border);
     }
     tbody tr:first-child { border-top: none; }
@@ -276,7 +276,7 @@
     td.num { text-align: left; }
     td.rankcell { grid-area: rank; width: auto; }
     td.repocell { grid-area: repo; min-width: 0; max-width: none; }
-    td.stars { grid-area: stars; } td.d7 { grid-area: d7; } td.d30 { grid-area: d30; }
+    td.stars { grid-area: stars; } td.d7 { grid-area: d7; } td.pace { grid-area: pace; } td.d30 { grid-area: d30; }
     td.lang { grid-area: lang; } td.push { grid-area: push; }
     td.tags { grid-area: tags; min-width: 0; max-width: none; }
     td[data-label]::before {
@@ -335,6 +335,7 @@
           <select id="sortSel">
             <option value="rank:asc">Rank</option>
             <option value="delta7d:desc">Δ7d gain</option>
+            <option value="paceChange:desc">Pace change</option>
             <option value="delta30d:desc">Δ30d gain</option>
             <option value="nameWithOwner:asc">Name</option>
             <option value="language:asc">Language</option>
@@ -353,6 +354,7 @@
         <th scope="col" data-k="nameWithOwner" tabindex="0">Repository</th>
         <th scope="col" data-k="stars" class="num" tabindex="0">Stars</th>
         <th scope="col" data-k="delta7d" class="num" tabindex="0">Δ7d</th>
+        <th scope="col" data-k="paceChange" class="num" tabindex="0">Pace Δ/day</th>
         <th scope="col" data-k="delta30d" class="num" tabindex="0">Δ30d</th>
         <th scope="col">Tags</th>
         <th scope="col" data-k="language" tabindex="0">Language</th>
@@ -399,6 +401,7 @@
   const esc = s => String(s ?? '').replace(/[&<>"]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
   const fmtStars = n => n >= 1e6 ? (n / 1e6).toFixed(1) + 'M' : n >= 1e3 ? (n / 1e3).toFixed(1) + 'k' : String(n);
   const fmtDelta = n => (n > 0 ? '+' : '') + n.toLocaleString('en-US');
+  const fmtPaceChange = n => (n > 0 ? '+' : '') + n.toFixed(1);
 
   // Header stats
   document.getElementById('stats').hidden = false;
@@ -535,14 +538,17 @@
   const deltaCell = (has, n, cls, label) => `<td class="num ${cls}" data-label="${label}">${has
     ? `<span class="delta${n > 0 ? ' pos' : n < 0 ? ' neg' : ''}">${fmtDelta(n)}</span>`
     : '<span class="none">—</span>'}</td>`;
+  const paceCell = (has, n, currentDays, previousDays) => `<td class="num pace" data-label="Pace Δ/day"${has ? ` title="${fmtPaceChange(n)} stars/day; windows ${currentDays}d and ${previousDays}d"` : ''}>${has
+    ? `<span class="delta${n > 0 ? ' pos' : n < 0 ? ' neg' : ''}">${fmtPaceChange(n)}</span>`
+    : '<span class="none">—</span>'}</td>`;
 
   const countEl = document.getElementById('count');
 
   function renderTable() {
     const list = [...visible()].sort((a, b) => {
-      if (sortKey === 'delta7d' || sortKey === 'delta30d') {
+      if (sortKey === 'delta7d' || sortKey === 'delta30d' || sortKey === 'paceChange') {
         // repos without a baseline for this window always sort last, either direction
-        const hasKey = sortKey === 'delta7d' ? 'hasDelta' : 'hasDelta30';
+        const hasKey = sortKey === 'delta7d' ? 'hasDelta' : sortKey === 'delta30d' ? 'hasDelta30' : 'hasPaceChange';
         if (a[hasKey] !== b[hasKey]) return a[hasKey] ? -1 : 1;
         if (!a[hasKey]) return 0;
         return sortAsc ? a[sortKey] - b[sortKey] : b[sortKey] - a[sortKey];
@@ -569,7 +575,7 @@
 
     const tbody = document.querySelector('#tbl tbody');
     if (!list.length) {
-      tbody.innerHTML = '<tr><td class="empty" colspan="8">No repos match your filters.</td></tr>';
+      tbody.innerHTML = '<tr><td class="empty" colspan="9">No repos match your filters.</td></tr>';
       return;
     }
     tbody.innerHTML = list.map(r => `
@@ -579,6 +585,7 @@
           ${r.description || r.notes ? `<div class="desc">${esc(r.description)}${r.notes ? (r.description ? ' · ' : '') + '<em>' + esc(r.notes) + '</em>' : ''}</div>` : ''}</td>
         <td class="num stars" data-label="Stars" title="${r.stars.toLocaleString('en-US')} stars">${fmtStars(r.stars)}</td>
         ${deltaCell(r.hasDelta, r.delta7d, 'd7', 'Δ7d')}
+        ${paceCell(r.hasPaceChange, r.paceChange, r.paceCurrentDays, r.pacePreviousDays)}
         ${deltaCell(r.hasDelta30, r.delta30d, 'd30', 'Δ30d')}
         <td class="tags">${(r.tags || []).length
           ? '<div class="taglist">' + r.tags.map(t => `<span class="tag${tagClass(t)}">${esc(t)}</span>`).join('') + '</div>'

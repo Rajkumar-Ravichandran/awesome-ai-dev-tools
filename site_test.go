@@ -45,6 +45,7 @@ func TestWriteSiteData_JSONShapeAndDeltaFields(t *testing.T) {
 	}
 	deltas7 := map[string]int{"org/repo1": 10}
 	deltas30 := map[string]int{"org/repo1": 40}
+	paceChanges := map[string]PaceChange{"org/repo1": {Delta: 2.5, CurrentDays: 8, PreviousDays: 9}}
 	history := []Snapshot{
 		{Date: "2026-08-01", Stars: map[string]int{"org/repo1": 90, "org/repo2": 45}},
 	}
@@ -52,7 +53,7 @@ func TestWriteSiteData_JSONShapeAndDeltaFields(t *testing.T) {
 	tmpDir := t.TempDir()
 	tmpFile := tmpDir + "/data.json"
 
-	if err := writeSiteData(tmpFile, "2026-08-09 12:00 UTC", stats, deltas7, deltas30, history); err != nil {
+	if err := writeSiteData(tmpFile, "2026-08-09 12:00 UTC", stats, deltas7, deltas30, paceChanges, history); err != nil {
 		t.Fatalf("writeSiteData: %v", err)
 	}
 
@@ -86,6 +87,9 @@ func TestWriteSiteData_JSONShapeAndDeltaFields(t *testing.T) {
 	if !row1.HasDelta30 || row1.Delta30d != 40 {
 		t.Errorf("row1 delta30d: expected hasDelta30=true delta30d=40, got hasDelta30=%v delta30d=%d", row1.HasDelta30, row1.Delta30d)
 	}
+	if !row1.HasPaceChange || row1.PaceChange != 2.5 || row1.PaceCurrentDays != 8 || row1.PacePreviousDays != 9 {
+		t.Errorf("row1 pace change: expected available +2.5, got available=%v change=%.1f", row1.HasPaceChange, row1.PaceChange)
+	}
 	if row1.Archived {
 		t.Error("row1: expected archived=false")
 	}
@@ -96,6 +100,9 @@ func TestWriteSiteData_JSONShapeAndDeltaFields(t *testing.T) {
 	}
 	if row2.HasDelta30 {
 		t.Error("row2: expected no 30d baseline")
+	}
+	if row2.HasPaceChange {
+		t.Error("row2: expected no pace change without two observed windows")
 	}
 	if !row2.Archived {
 		t.Error("row2: expected archived=true")
@@ -116,7 +123,7 @@ func TestWriteSiteData_JSONShapeAndDeltaFields(t *testing.T) {
 	if !ok {
 		t.Fatalf("expected row to be an object, got %T", rows[0])
 	}
-	for _, key := range []string{"key", "nameWithOwner", "url", "stars", "delta7d", "hasDelta", "delta30d", "hasDelta30", "language", "pushedAt", "description", "tags", "notes", "archived"} {
+	for _, key := range []string{"key", "nameWithOwner", "url", "stars", "delta7d", "hasDelta", "delta30d", "hasDelta30", "paceChange", "paceCurrentDays", "pacePreviousDays", "hasPaceChange", "language", "pushedAt", "description", "tags", "notes", "archived"} {
 		if _, ok := firstRow[key]; !ok {
 			t.Errorf("expected JSON field %q in row, got keys: %v", key, mapKeys(firstRow))
 		}
@@ -129,6 +136,12 @@ func TestDashboardMetadataDoesNotClaimScheduledRefreshes(t *testing.T) {
 		t.Fatalf("ReadFile dashboard: %v", err)
 	}
 	content := string(raw)
+	if !strings.Contains(content, `data-k="paceChange"`) || !strings.Contains(content, "Pace Δ/day") {
+		t.Fatal("dashboard must expose the pace-change sort column")
+	}
+	if !strings.Contains(content, `option value="paceChange:desc"`) {
+		t.Fatal("dashboard must expose pace-change sorting on narrow screens")
+	}
 	if strings.Contains(strings.ToLower(content), "daily-refreshed") {
 		t.Fatal("dashboard metadata must not claim an automated daily refresh")
 	}
