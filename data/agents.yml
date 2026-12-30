@@ -242,11 +242,11 @@ agents:
     repo: ZCode
     description: "Z.ai's AI coding workspace with desktop, browser, and terminal interfaces on one agent runtime"
     tags: [desktop, web, terminal, vendor]
-  - owner: JetBrains
+  - owner: thinkrail
     repo: thinkrail
     description: "Agentic IDE built around the pi agent, with git worktree workspaces and a spec graph that keeps project knowledge"
     tags: [ide, desktop, web, byo-model, local-models, interactive, mcp, community]
-    notes: JetBrains incubator project
+    notes: Formerly a JetBrains incubator project; moved to thinkrail/thinkrail.
   - owner: MoonshotAI
     repo: kimi-code
     description: "Moonshot's terminal coding agent for Kimi models, configurable for other providers and drivable from editors over ACP"

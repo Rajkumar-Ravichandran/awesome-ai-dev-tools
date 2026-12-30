@@ -29,6 +29,7 @@ type Snapshot struct {
 //   - avante.nvim moved yetone → avante-corp
 //   - openclaude moved Gitlawb → Twigpine
 //   - Codewhale moved Hmbown → codewhale-hq
+//   - thinkrail moved JetBrains → thinkrail
 var canonicalKeyMigrations = map[string]string{
 	"block/goose":                   "aaif-goose/goose",
 	"sst/opencode":                  "anomalyco/opencode",
@@ -36,6 +37,7 @@ var canonicalKeyMigrations = map[string]string{
 	"yetone/avante.nvim":            "avante-corp/avante.nvim",
 	"Gitlawb/openclaude":            "Twigpine/openclaude",
 	"Hmbown/Codewhale":              "codewhale-hq/Codewhale",
+	"JetBrains/thinkrail":           "thinkrail/thinkrail",
 }
 
 // timeNow is a seam for tests: production code always calls time.Now, but

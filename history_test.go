@@ -158,8 +158,9 @@ func TestReadSnapshots_MissingFile(t *testing.T) {
 func TestApplyMigrations(t *testing.T) {
 	// Test the canonical key migration logic.
 	stars := map[string]int{
-		"block/goose": 45115,
-		"other/repo":  1000,
+		"block/goose":         45115,
+		"JetBrains/thinkrail": 8647,
+		"other/repo":          1000,
 	}
 
 	result := applyMigrations(stars)
@@ -172,6 +173,12 @@ func TestApplyMigrations(t *testing.T) {
 	// The new key should be present with the value.
 	if v, ok := result["aaif-goose/goose"]; !ok || v != 45115 {
 		t.Errorf("new key 'aaif-goose/goose': expected 45115, got %v", v)
+	}
+	if _, ok := result["JetBrains/thinkrail"]; ok {
+		t.Errorf("old key 'JetBrains/thinkrail' should be removed")
+	}
+	if v, ok := result["thinkrail/thinkrail"]; !ok || v != 8647 {
+		t.Errorf("new key 'thinkrail/thinkrail': expected 8647, got %v", v)
 	}
 
 	// Other keys should be unchanged.
