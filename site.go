@@ -13,6 +13,9 @@ type siteRow struct {
 	Stars            int      `json:"stars"`
 	Delta7d          int      `json:"delta7d"`
 	HasDelta         bool     `json:"hasDelta"`
+	ObservedDelta    int      `json:"observedDelta"`
+	ObservedDays     int      `json:"observedDays"`
+	HasObservedDelta bool     `json:"hasObservedDelta"`
 	Delta30d         int      `json:"delta30d"`
 	HasDelta30       bool     `json:"hasDelta30"`
 	PaceChange       float64  `json:"paceChange"`
@@ -48,6 +51,7 @@ func writeSiteData(
 	stats []Stat,
 	deltas7 map[string]int,
 	deltas30 map[string]int,
+	observedDeltas map[string]ObservedDelta,
 	paceChanges map[string]PaceChange,
 	history []Snapshot,
 ) error {
@@ -55,6 +59,7 @@ func writeSiteData(
 	for i, s := range stats {
 		delta7, has7 := deltas7[s.CanonicalKey]
 		delta30, has30 := deltas30[s.CanonicalKey]
+		observedDelta, hasObserved := observedDeltas[s.CanonicalKey]
 		paceChange, hasPaceChange := paceChanges[s.CanonicalKey]
 		rows[i] = siteRow{
 			Key:              s.CanonicalKey,
@@ -63,6 +68,9 @@ func writeSiteData(
 			Stars:            s.Stars,
 			Delta7d:          delta7,
 			HasDelta:         has7,
+			ObservedDelta:    observedDelta.Delta,
+			ObservedDays:     observedDelta.Days,
+			HasObservedDelta: hasObserved,
 			Delta30d:         delta30,
 			HasDelta30:       has30,
 			PaceChange:       paceChange.Delta,

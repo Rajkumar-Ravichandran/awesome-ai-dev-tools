@@ -91,9 +91,10 @@ func run() error {
 	for _, stat := range stats {
 		current.Stars[stat.CanonicalKey] = stat.Stars
 	}
+	observedDeltas := computeObservedDeltas(history, current)
 	paceChanges := computePaceChangesAt(history, current, now, 7, 3)
 
-	if err := renderReadme(readmeTmpl, readmePath, stats, deltas7, paceChanges); err != nil {
+	if err := renderReadme(readmeTmpl, readmePath, stats, deltas7, observedDeltas, paceChanges); err != nil {
 		return err
 	}
 

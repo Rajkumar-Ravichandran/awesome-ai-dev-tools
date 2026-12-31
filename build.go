@@ -51,6 +51,7 @@ func runBuild(agentsPath, metadataPath, historyPath, siteDir, distDir string) er
 	}
 	deltas7 := computeDeltaAt(history, current, meta.FetchedAt, 7, 3)
 	deltas30 := computeDeltaAt(history, current, meta.FetchedAt, 30, 5)
+	observedDeltas := computeObservedDeltas(history, current)
 	paceChanges := computePaceChangesAt(history, current, meta.FetchedAt, 7, 3)
 
 	if err := copyDir(siteDir, distDir); err != nil {
@@ -58,7 +59,7 @@ func runBuild(agentsPath, metadataPath, historyPath, siteDir, distDir string) er
 	}
 
 	updatedAt := meta.FetchedAt.UTC().Format("2006-01-02 15:04 UTC")
-	if err := writeSiteData(filepath.Join(distDir, "data.json"), updatedAt, stats, deltas7, deltas30, paceChanges, history); err != nil {
+	if err := writeSiteData(filepath.Join(distDir, "data.json"), updatedAt, stats, deltas7, deltas30, observedDeltas, paceChanges, history); err != nil {
 		return err
 	}
 

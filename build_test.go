@@ -131,6 +131,9 @@ func TestRunBuild_JoinsCurationWithMetadataAndCopiesSite(t *testing.T) {
 	if !got.Rows[0].HasDelta || got.Rows[0].Delta7d != 100 {
 		t.Errorf("row0 delta7d: expected +100 from the 2026-09-09 baseline, got hasDelta=%v delta=%d", got.Rows[0].HasDelta, got.Rows[0].Delta7d)
 	}
+	if !got.Rows[0].HasObservedDelta || got.Rows[0].ObservedDelta != 100 || got.Rows[0].ObservedDays != 7 {
+		t.Errorf("row0 latest observed delta: expected +100 over 7 days, got available=%v delta=%d days=%d", got.Rows[0].HasObservedDelta, got.Rows[0].ObservedDelta, got.Rows[0].ObservedDays)
+	}
 	if !got.Rows[0].HasPaceChange || got.Rows[0].PaceChange != -7.1 || got.Rows[0].PaceCurrentDays != 7 || got.Rows[0].PacePreviousDays != 7 {
 		t.Errorf("row0 pace change: expected -7.1 stars/day, got available=%v change=%.1f", got.Rows[0].HasPaceChange, got.Rows[0].PaceChange)
 	}

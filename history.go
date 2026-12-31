@@ -17,6 +17,49 @@ type Snapshot struct {
 	Stars map[string]int `json:"stars"`
 }
 
+// ObservedDelta reports the change since the latest earlier observation for a
+// repository. Days records the actual interval; gaps are never treated as a
+// fixed 1-day or 7-day window.
+type ObservedDelta struct {
+	Delta int
+	Days  int
+}
+
+// computeObservedDeltas compares each current repository with its latest
+// earlier snapshot. It keeps irregular collection intervals explicit, so a
+// missing daily snapshot cannot be mistaken for a shorter growth window.
+func computeObservedDeltas(history []Snapshot, current Snapshot) map[string]ObservedDelta {
+	currentDate, err := time.Parse("2006-01-02", current.Date)
+	if err != nil {
+		return nil
+	}
+	out := make(map[string]ObservedDelta)
+	for key, currentStars := range current.Stars {
+		var latestDate time.Time
+		var latestStars int
+		found := false
+		for _, snapshot := range history {
+			date, parseErr := time.Parse("2006-01-02", snapshot.Date)
+			if parseErr != nil || !date.Before(currentDate) {
+				continue
+			}
+			stars, ok := snapshot.Stars[key]
+			if !ok || (found && !date.After(latestDate)) {
+				continue
+			}
+			latestDate, latestStars, found = date, stars, true
+		}
+		if !found {
+			continue
+		}
+		days := int(currentDate.Sub(latestDate).Hours() / 24)
+		if days > 0 {
+			out[key] = ObservedDelta{Delta: currentStars - latestStars, Days: days}
+		}
+	}
+	return out
+}
+
 // canonicalKeyMigrations remaps old history keys to the current canonical
 // owner/repo from agents.yml. Add entries here when a tracked repo is renamed
 // and the history file contains the old name.

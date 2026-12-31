@@ -168,7 +168,8 @@ func TestRenderReadme_TableRowsAndCallout(t *testing.T) {
 
 	out := t.TempDir() + "/README.md"
 	paceChanges := map[string]PaceChange{"org/big": {Delta: 1.26, CurrentDays: 8, PreviousDays: 7}}
-	if err := renderReadme("templates/readme.tmpl", out, stats, deltas, paceChanges); err != nil {
+	observedDeltas := map[string]ObservedDelta{"org/big": {Delta: 100, Days: 1}, "org/mid": {Delta: 5, Days: 3}}
+	if err := renderReadme("templates/readme.tmpl", out, stats, deltas, observedDeltas, paceChanges); err != nil {
 		t.Fatalf("renderReadme: %v", err)
 	}
 	raw, err := os.ReadFile(out)
@@ -182,9 +183,11 @@ func TestRenderReadme_TableRowsAndCallout(t *testing.T) {
 		"tools-3-blue",
 		"| [org/big](https://github.com/org/big) | +12,345 |",
 		"| [org/big](https://github.com/org/big) | +1.3 stars/day (8d vs 7d) |",
-		"| 🥇 | **[org/big](https://github.com/org/big)** | 1.5M | +12,345 | +1.3 stars/day (8d vs 7d) | `terminal` | huge \\| agent |",
-		"| 🥈 | **[org/mid](https://github.com/org/mid)** | 1.2k | -3 | — | `terminal` | mid agent |",
-		"| 🥉 | **[org/small](https://github.com/org/small)** | 999 | — | — | `terminal` | small agent |",
+		"## 📈 Latest observed gains",
+		"| [org/big](https://github.com/org/big) | +100 (1d) |",
+		"| 🥇 | **[org/big](https://github.com/org/big)** | 1.5M | +100 (1d) | +12,345 | +1.3 stars/day (8d vs 7d) | `terminal` | huge \\| agent |",
+		"| 🥈 | **[org/mid](https://github.com/org/mid)** | 1.2k | +5 (3d) | -3 | — | `terminal` | mid agent |",
+		"| 🥉 | **[org/small](https://github.com/org/small)** | 999 | — | — | — | `terminal` | small agent |",
 	}
 	for _, w := range want {
 		if !strings.Contains(got, w) {
@@ -194,6 +197,19 @@ func TestRenderReadme_TableRowsAndCallout(t *testing.T) {
 	// A loss or a missing delta never counts as trending.
 	if strings.Contains(got, "| [org/mid](https://github.com/org/mid) | -3 |") {
 		t.Error("a repo that lost stars is listed as trending")
+	}
+}
+
+func TestLatestObservedGainersSortsPositiveChanges(t *testing.T) {
+	rows := []Row{
+		{NameWithOwner: "org/a", HasObservedDelta: true, ObservedDelta: ObservedDelta{Delta: 20, Days: 4}},
+		{NameWithOwner: "org/b", HasObservedDelta: true, ObservedDelta: ObservedDelta{Delta: 15, Days: 1}},
+		{NameWithOwner: "org/c", HasObservedDelta: true, ObservedDelta: ObservedDelta{Delta: -2, Days: 1}},
+		{NameWithOwner: "org/d", HasObservedDelta: false},
+	}
+	got := latestObservedGainers(rows)
+	if len(got) != 2 || got[0].NameWithOwner != "org/b" || got[1].NameWithOwner != "org/a" {
+		t.Fatalf("latest gainers = %+v, want positive changes sorted by daily rate", got)
 	}
 }
 
@@ -207,7 +223,7 @@ func TestRenderReadme_NoDeltasOmitsTrending(t *testing.T) {
 		URL: "https://github.com/org/repo", Stars: 10, PushedAt: fixed, Tags: []string{"terminal", "community"}}}
 
 	out := t.TempDir() + "/README.md"
-	if err := renderReadme("templates/readme.tmpl", out, stats, map[string]int{}, nil); err != nil {
+	if err := renderReadme("templates/readme.tmpl", out, stats, map[string]int{}, nil, nil); err != nil {
 		t.Fatalf("renderReadme: %v", err)
 	}
 	raw, err := os.ReadFile(out)
@@ -224,7 +240,7 @@ func TestRenderReadme_MissingTemplateDoesNotTouchOutput(t *testing.T) {
 	if err := os.WriteFile(out, []byte("previous"), 0o644); err != nil {
 		t.Fatalf("seed file: %v", err)
 	}
-	if err := renderReadme("templates/does-not-exist.tmpl", out, nil, nil, nil); err == nil {
+	if err := renderReadme("templates/does-not-exist.tmpl", out, nil, nil, nil, nil); err == nil {
 		t.Fatal("expected an error for a missing template")
 	}
 	raw, err := os.ReadFile(out)
