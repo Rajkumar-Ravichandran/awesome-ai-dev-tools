@@ -26,6 +26,39 @@ func TestComputeDeltas_NoHistory(t *testing.T) {
 	}
 }
 
+func TestComputeObservedDeltasUsesLatestPerRepositoryAndActualGap(t *testing.T) {
+	history := []Snapshot{
+		{Date: "2026-12-27", Stars: map[string]int{"org/a": 110}},
+		{Date: "2026-12-20", Stars: map[string]int{"org/a": 100, "org/b": 50}},
+		{Date: "2026-12-30", Stars: map[string]int{"org/a": 115, "org/b": 52}},
+		{Date: "2026-12-31", Stars: map[string]int{"org/a": 900}}, // same-day row is not a baseline
+	}
+	current := Snapshot{Date: "2026-12-31", Stars: map[string]int{"org/a": 117, "org/b": 51, "org/new": 5}}
+
+	got := computeObservedDeltas(history, current)
+	if got["org/a"] != (ObservedDelta{Delta: 2, Days: 1}) {
+		t.Errorf("org/a latest delta = %+v, want +2 over 1 day", got["org/a"])
+	}
+	if got["org/b"] != (ObservedDelta{Delta: -1, Days: 1}) {
+		t.Errorf("org/b latest delta = %+v, want -1 over 1 day", got["org/b"])
+	}
+	if _, ok := got["org/new"]; ok {
+		t.Error("new repository must not have an observed delta without an earlier snapshot")
+	}
+}
+
+func TestComputeObservedDeltasPreservesMissingSnapshotInterval(t *testing.T) {
+	history := []Snapshot{
+		{Date: "2026-12-20", Stars: map[string]int{"org/repo": 100}},
+		{Date: "2026-12-27", Stars: map[string]int{"org/repo": 110}},
+	}
+	current := Snapshot{Date: "2026-12-31", Stars: map[string]int{"org/repo": 117}}
+	got := computeObservedDeltas(history, current)
+	if got["org/repo"] != (ObservedDelta{Delta: 7, Days: 4}) {
+		t.Errorf("latest delta = %+v, want +7 over the actual 4-day gap", got["org/repo"])
+	}
+}
+
 func TestComputeDeltas_SevenDayWindow(t *testing.T) {
 	// The cutoff window is (cutoff-3d, cutoff] where cutoff = now - 7d.
 	// So valid snapshots have date in range (now-10d, now-7d].
