@@ -9,7 +9,7 @@
 
 **[📊 Interactive dashboard](https://awesome-ai-dev-tools.pages.dev/)** · [GitHub Pages mirror](https://tiennm99.github.io/awesome-ai-dev-tools/) · [➕ Suggest a tool](#-contributing)
 
-<sub>Last updated 2026-12-30 08:31 UTC</sub>
+<sub>Last updated 2026-12-31 09:26 UTC</sub>
 
 </div>
 
@@ -19,26 +19,26 @@ This ranking covers open-source AI developer tools with at least 1,000 GitHub st
 
 | # | Tool | ⭐ Stars | Δ 7d | Pace Δ/day | Runs in | What it is |
 |:-:|------|------:|-----:|-----------:|---------|------------|
-| 🥇 | **[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)** | 302.6k | — | — | `terminal` `web` | DeepSeek's official plugin-based agent harness (dsh), run through npx with a web UI |
-| 🥈 | **[anomalyco/opencode](https://github.com/anomalyco/opencode)** | 237.8k | — | — | `terminal` `desktop` | Open-source coding agent with a terminal UI and desktop app that works with any model provider |
-| 🥉 | **[stablyai/orca](https://github.com/stablyai/orca)** | 224.3k | — | — | `desktop` `terminal` | Desktop agent development environment that runs Claude Code, Codex, or any CLI agent in parallel, each in its own git worktree |
-| 4 | **[anthropics/claude-code](https://github.com/anthropics/claude-code)** | 161.0k | — | — | `terminal` `editor-plugin` `desktop` | Anthropic's terminal coding agent that reads your codebase, edits files, runs commands, and handles git workflows |
-| 5 | **[openai/codex](https://github.com/openai/codex)** | 140.7k | — | — | `terminal` `editor-plugin` `desktop` | OpenAI's coding agent that runs locally in your terminal, with IDE extension and desktop app options |
-| 6 | **[earendil-works/pi](https://github.com/earendil-works/pi)** | 130.6k | — | — | `terminal` | Minimal, extensible terminal coding agent harness you customize with extensions, skills, and packages, with an SDK and RPC mode |
-| 7 | **[pingdotgg/t3code](https://github.com/pingdotgg/t3code)** | 117.6k | — | — | `desktop` `web` `self-hosted` | Control surface for coding agents already on your machine, such as Claude Code, Codex, and OpenCode, from desktop, web, or mobile |
-| 8 | **[google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli)** | 110.4k | — | — | `terminal` | Google's open-source terminal agent for Gemini models, for enterprise Gemini Code Assist users, with MCP support |
+| 🥇 | **[deepseek-ai/deepseek-harness](https://github.com/deepseek-ai/deepseek-harness)** | 303.2k | — | — | `terminal` `web` | DeepSeek's official plugin-based agent harness (dsh), run through npx with a web UI |
+| 🥈 | **[anomalyco/opencode](https://github.com/anomalyco/opencode)** | 238.1k | — | — | `terminal` `desktop` | Open-source coding agent with a terminal UI and desktop app that works with any model provider |
+| 🥉 | **[stablyai/orca](https://github.com/stablyai/orca)** | 227.3k | — | — | `desktop` `terminal` | Desktop agent development environment that runs Claude Code, Codex, or any CLI agent in parallel, each in its own git worktree |
+| 4 | **[anthropics/claude-code](https://github.com/anthropics/claude-code)** | 161.1k | — | — | `terminal` `editor-plugin` `desktop` | Anthropic's terminal coding agent that reads your codebase, edits files, runs commands, and handles git workflows |
+| 5 | **[openai/codex](https://github.com/openai/codex)** | 140.8k | — | — | `terminal` `editor-plugin` `desktop` | OpenAI's coding agent that runs locally in your terminal, with IDE extension and desktop app options |
+| 6 | **[earendil-works/pi](https://github.com/earendil-works/pi)** | 130.8k | — | — | `terminal` | Minimal, extensible terminal coding agent harness you customize with extensions, skills, and packages, with an SDK and RPC mode |
+| 7 | **[pingdotgg/t3code](https://github.com/pingdotgg/t3code)** | 118.9k | — | — | `desktop` `web` `self-hosted` | Control surface for coding agents already on your machine, such as Claude Code, Codex, and OpenCode, from desktop, web, or mobile |
+| 8 | **[google-gemini/gemini-cli](https://github.com/google-gemini/gemini-cli)** | 110.5k | — | — | `terminal` | Google's open-source terminal agent for Gemini models, for enterprise Gemini Code Assist users, with MCP support |
 | 9 | **[zed-industries/zed](https://github.com/zed-industries/zed)** | 97.9k | — | — | `ide` | Multiplayer code editor with a built-in agent panel that also hosts external agents over ACP |
-| 10 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | 96.7k | — | — | `web` `self-hosted` | Agent Canvas, a self-hosted control center that runs OpenHands or other ACP agents locally, in Docker, or in the cloud |
-| 11 | **[cline/cline](https://github.com/cline/cline)** | 72.4k | — | — | `editor-plugin` `terminal` `desktop` | Open-source coding agent for your IDE, terminal, or desktop, with a headless CLI mode for CI |
+| 10 | **[OpenHands/OpenHands](https://github.com/OpenHands/OpenHands)** | 96.8k | — | — | `web` `self-hosted` | Agent Canvas, a self-hosted control center that runs OpenHands or other ACP agents locally, in Docker, or in the cloud |
+| 11 | **[cline/cline](https://github.com/cline/cline)** | 72.5k | — | — | `editor-plugin` `terminal` `desktop` | Open-source coding agent for your IDE, terminal, or desktop, with a headless CLI mode for CI |
 | 12 | **[openinterpreter/openinterpreter](https://github.com/openinterpreter/openinterpreter)** | 69.2k | — | — | `terminal` | Terminal coding agent written in Rust, tuned for low-cost open-weight models |
 | 13 | **[warpdotdev/warp](https://github.com/warpdotdev/warp)** | 66.5k | — | — | `terminal` `desktop` | Agentic development environment built on a terminal, with a built-in coding agent that also runs third-party CLI agents |
-| 14 | **[multica-ai/multica](https://github.com/multica-ai/multica)** | 62.4k | — | — | `web` `desktop` `self-hosted` | Self-hostable team workspace that assigns issues to Claude Code, Codex, OpenCode, and other coding agent CLIs across web and desktop |
+| 14 | **[multica-ai/multica](https://github.com/multica-ai/multica)** | 62.6k | — | — | `web` `desktop` `self-hosted` | Self-hostable team workspace that assigns issues to Claude Code, Codex, OpenCode, and other coding agent CLIs across web and desktop |
 | 15 | **[alibaba/open-code-review](https://github.com/alibaba/open-code-review)** | 62.4k | — | — | `terminal` | AI code review CLI that reads Git diffs and posts line-level comments, pairing deterministic checks with an LLM agent |
 | 16 | **[aaif-goose/goose](https://github.com/aaif-goose/goose)** | 58.4k | — | — | `terminal` `desktop` | Extensible open-source agent in Rust with a desktop app, CLI, and API that works with any LLM and MCP extensions |
-| 17 | **[herdrdev/herdr](https://github.com/herdrdev/herdr)** | 56.9k | — | — | `terminal` | Terminal workspace that keeps Claude Code, Codex, and other agents running in persistent panes and flags the ones that are blocked |
+| 17 | **[herdrdev/herdr](https://github.com/herdrdev/herdr)** | 57.0k | — | — | `terminal` | Terminal workspace that keeps Claude Code, Codex, and other agents running in persistent panes and flags the ones that are blocked |
 | 18 | **[AntonOsika/gpt-engineer](https://github.com/AntonOsika/gpt-engineer)** | 54.9k | — | — | `terminal` | CLI that generates a codebase from a natural-language spec and iterates on feedback; archived upstream |
-| 19 | **[mksglu/context-mode](https://github.com/mksglu/context-mode)** | 45.3k | — | — | `terminal` `editor-plugin` | Local coding-agent plugin that keeps tool output searchable outside context with sandboxed execution and SQLite FTS5 |
-| 20 | **[can1357/oh-my-pi](https://github.com/can1357/oh-my-pi)** | 42.2k | — | — | `terminal` | Terminal coding agent forked from Pi, with LSP and debugger (DAP) integration built in |
+| 19 | **[mksglu/context-mode](https://github.com/mksglu/context-mode)** | 45.4k | — | — | `terminal` `editor-plugin` | Local coding-agent plugin that keeps tool output searchable outside context with sandboxed execution and SQLite FTS5 |
+| 20 | **[can1357/oh-my-pi](https://github.com/can1357/oh-my-pi)** | 42.3k | — | — | `terminal` | Terminal coding agent forked from Pi, with LSP and debugger (DAP) integration built in |
 | 21 | **[codewhale-hq/Codewhale](https://github.com/codewhale-hq/Codewhale)** | 41.3k | — | — | `terminal` `web` `editor-plugin` | Open-source terminal coding agent in Rust that works with hosted or local models and delegates work to sub-agents |
 | 22 | **[musistudio/claude-code-router](https://github.com/musistudio/claude-code-router)** | 38.8k | — | — | `terminal` `desktop` | Local model gateway that routes Claude Code, Codex, OpenCode and other agents to the providers and models you choose |
 | 23 | **[Twigpine/openclaude](https://github.com/Twigpine/openclaude)** | 34.9k | — | — | `terminal` `editor-plugin` | Terminal coding-agent CLI that works with cloud and local model providers, with MCP support and a VS Code extension |
@@ -46,8 +46,8 @@ This ranking covers open-source AI developer tools with at least 1,000 GitHub st
 | 25 | **[QwenLM/qwen-code](https://github.com/QwenLM/qwen-code)** | 31.7k | — | — | `terminal` `editor-plugin` `desktop` `web` | Open-source terminal coding agent with IDE and desktop integrations that works with hosted or local models |
 | 26 | **[gastownhall/beads](https://github.com/gastownhall/beads)** | 30.0k | — | — | `terminal` | CLI issue tracker that gives coding agents a persistent dependency graph of tasks for long-horizon work |
 | 27 | **[charmbracelet/crush](https://github.com/charmbracelet/crush)** | 29.9k | — | — | `terminal` | Terminal coding agent that switches LLMs mid-session and uses LSPs and MCP servers for context |
-| 28 | **[getpaseo/paseo](https://github.com/getpaseo/paseo)** | 29.4k | — | — | `desktop` `web` `terminal` `editor-plugin` `self-hosted` | Self-hosted daemon for orchestrating Claude Code, Codex, OpenCode, and other agents, driven from desktop, mobile, web, or CLI |
-| 29 | **[manaflow-ai/cmux](https://github.com/manaflow-ai/cmux)** | 29.3k | — | — | `desktop` `terminal` | Ghostty-based macOS terminal with vertical tabs, agent notifications, and a scriptable in-app browser for running many coding agents |
+| 28 | **[getpaseo/paseo](https://github.com/getpaseo/paseo)** | 29.5k | — | — | `desktop` `web` `terminal` `editor-plugin` `self-hosted` | Self-hosted daemon for orchestrating Claude Code, Codex, OpenCode, and other agents, driven from desktop, mobile, web, or CLI |
+| 29 | **[manaflow-ai/cmux](https://github.com/manaflow-ai/cmux)** | 29.4k | — | — | `desktop` `terminal` | Ghostty-based macOS terminal with vertical tabs, agent notifications, and a scriptable in-app browser for running many coding agents |
 | 30 | **[BloopAI/vibe-kanban](https://github.com/BloopAI/vibe-kanban)** | 29.1k | — | — | `web` `desktop` | Kanban board that plans and runs Claude Code, Codex, Gemini CLI and other coding agents in isolated git worktrees |
 | 31 | **[onlook-dev/onlook](https://github.com/onlook-dev/onlook)** | 28.8k | — | — | `desktop` | Open-source desktop design canvas that runs your real app and has your own Claude Code or Codex agent edit its code |
 | 32 | **[xai-org/grok-build](https://github.com/xai-org/grok-build)** | 28.5k | — | — | `terminal` | SpaceXAI's Grok Build terminal coding agent, a full-screen Rust TUI that also runs headless or inside editors over ACP |
@@ -66,11 +66,11 @@ This ranking covers open-source AI developer tools with at least 1,000 GitHub st
 | 45 | **[ParadevAI/Paradev](https://github.com/ParadevAI/Paradev)** | 17.8k | — | — | `desktop` | Desktop app that runs Claude Code, Codex, and other CLI agents in parallel, each in its own git worktree with review and previews |
 | 46 | **[The-PR-Agent/pr-agent](https://github.com/The-PR-Agent/pr-agent)** | 17.4k | — | — | `terminal` `self-hosted` | Pull request review agent for GitHub, GitLab, Bitbucket, and more, run as a CLI, GitHub Action, or webhook |
 | 47 | **[HKUDS/DeepCode](https://github.com/HKUDS/DeepCode)** | 17.0k | — | — | `terminal` `desktop` `web` | Multi-agent coding tool with terminal, desktop, and web clients sharing one local service |
-| 48 | **[OrchestratorInc/agent-orchestrator](https://github.com/OrchestratorInc/agent-orchestrator)** | 16.3k | — | — | `desktop` | Desktop workspace where an orchestrator splits work across coding agents in separate worktrees and follows it through CI and review |
-| 49 | **[kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer)** | 15.6k | — | — | `terminal` | Captures website traffic and uses an AI agent to generate typed API clients |
+| 48 | **[kalil0321/reverse-api-engineer](https://github.com/kalil0321/reverse-api-engineer)** | 16.5k | — | — | `terminal` | Captures website traffic and uses an AI agent to generate typed API clients |
+| 49 | **[OrchestratorInc/agent-orchestrator](https://github.com/OrchestratorInc/agent-orchestrator)** | 16.4k | — | — | `desktop` | Desktop workspace where an orchestrator splits work across coding agents in separate worktrees and follows it through CI and review |
 | 50 | **[CodebuffAI/freebuff](https://github.com/CodebuffAI/freebuff)** | 15.3k | — | — | `terminal` `desktop` `web` | Free, ad-supported coding agent available as a CLI, desktop app, web app, and cloud agent for GitHub repos |
 | 51 | **[siteboon/claudecodeui](https://github.com/siteboon/claudecodeui)** | 15.2k | — | — | `web` `desktop` `self-hosted` | Self-hostable web, desktop, and mobile UI for Claude Code, Cursor CLI, and Codex sessions, with files, git, and a shell |
-| 52 | **[openai/codex-security](https://github.com/openai/codex-security)** | 14.9k | — | — | `terminal` | Application security CLI and TypeScript SDK that uses Codex to find, validate, and fix code vulnerabilities |
+| 52 | **[openai/codex-security](https://github.com/openai/codex-security)** | 15.0k | — | — | `terminal` | Application security CLI and TypeScript SDK that uses Codex to find, validate, and fix code vulnerabilities |
 | 53 | **[openchamber/openchamber](https://github.com/openchamber/openchamber)** | 14.2k | — | — | `desktop` `web` `editor-plugin` | Workspace for running and reviewing OpenCode agent sessions from desktop, web, VS Code, and mobile |
 | 54 | **[XiaomiMiMo/MiMo-Code](https://github.com/XiaomiMiMo/MiMo-Code)** | 13.8k | — | — | `terminal` | Terminal coding assistant from Xiaomi with persistent project memory, subagents, and any OpenAI-compatible provider |
 | 55 | **[humanlayer/humanlayer](https://github.com/humanlayer/humanlayer)** | 13.1k | — | — | `desktop` `web` `terminal` | Platform that runs Claude Code, Codex, OpenCode, and Pi on your machines so a team can steer them from desktop, web, or CLI |
@@ -79,17 +79,17 @@ This ranking covers open-source AI developer tools with at least 1,000 GitHub st
 | 58 | **[langchain-ai/open-swe](https://github.com/langchain-ai/open-swe)** | 11.4k | — | — | `self-hosted` `web` | Robin, LangChain's deployable coding agent that turns issues into pull requests, reviews PRs, and monitors CI, built on Deep Agents |
 | 59 | **[SWE-agent/mini-swe-agent](https://github.com/SWE-agent/mini-swe-agent)** | 11.0k | — | — | `terminal` | Minimal bash-only software engineering agent from the SWE-bench team that runs with any model, locally or in sandboxes |
 | 60 | **[Kuberwastaken/claurst](https://github.com/Kuberwastaken/claurst)** | 10.4k | — | — | `terminal` | Multi-provider terminal coding agent in Rust, begun as a clean-room reimplementation of Claude Code; beta |
-| 61 | **[agegr/pi-web](https://github.com/agegr/pi-web)** | 9.8k | — | — | `web` | Local browser UI for the pi coding agent that browses, resumes, and branches sessions on the same config and files |
+| 61 | **[agegr/pi-web](https://github.com/agegr/pi-web)** | 9.9k | — | — | `web` | Local browser UI for the pi coding agent that browses, resumes, and branches sessions on the same config and files |
 | 62 | **[zai-org/ZCode](https://github.com/zai-org/ZCode)** | 9.3k | — | — | `desktop` `web` `terminal` | Z.ai's AI coding workspace with desktop, browser, and terminal interfaces on one agent runtime |
 | 63 | **[smtg-ai/claude-squad](https://github.com/smtg-ai/claude-squad)** | 9.0k | — | — | `terminal` | Terminal app that manages several Claude Code, Codex, Gemini, or Aider sessions, each in its own git worktree |
 | 64 | **[vastsa/PI-Desktop](https://github.com/vastsa/PI-Desktop)** | 8.8k | — | — | `desktop` | Plugin-based desktop coding agent built on the pi harness, with any provider, local models, and MCP servers |
 | 65 | **[thinkrail/thinkrail](https://github.com/thinkrail/thinkrail)** | 8.7k | — | — | `ide` `desktop` `web` | Agentic IDE built around the pi agent, with git worktree workspaces and a spec graph that keeps project knowledge |
 | 66 | **[MoonshotAI/kimi-code](https://github.com/MoonshotAI/kimi-code)** | 8.5k | — | — | `terminal` | Moonshot's terminal coding agent for Kimi models, configurable for other providers and drivable from editors over ACP |
-| 67 | **[intitni/CopilotForXcode](https://github.com/intitni/CopilotForXcode)** | 8.2k | — | — | `editor-plugin` | Xcode source editor extension that adds GitHub Copilot, Codeium, and ChatGPT suggestions, chat, and code modification |
-| 68 | **[zhukunpenglinyutong/jetbrains-cc-gui](https://github.com/zhukunpenglinyutong/jetbrains-cc-gui)** | 8.1k | — | — | `editor-plugin` | IntelliJ plugin that gives Claude Code, Codex, and other coding CLIs a chat panel inside JetBrains IDEs |
-| 69 | **[future-agi/future-agi](https://github.com/future-agi/future-agi)** | 8.0k | — | — | `web` `self-hosted` | Self-hostable platform to trace, evaluate, simulate, and improve AI agents |
+| 67 | **[future-agi/future-agi](https://github.com/future-agi/future-agi)** | 8.4k | — | — | `web` `self-hosted` | Self-hostable platform to trace, evaluate, simulate, and improve AI agents |
+| 68 | **[intitni/CopilotForXcode](https://github.com/intitni/CopilotForXcode)** | 8.2k | — | — | `editor-plugin` | Xcode source editor extension that adds GitHub Copilot, Codeium, and ChatGPT suggestions, chat, and code modification |
+| 69 | **[zhukunpenglinyutong/jetbrains-cc-gui](https://github.com/zhukunpenglinyutong/jetbrains-cc-gui)** | 8.2k | — | — | `editor-plugin` | IntelliJ plugin that gives Claude Code, Codex, and other coding CLIs a chat panel inside JetBrains IDEs |
 | 70 | **[tailcallhq/forgecode](https://github.com/tailcallhq/forgecode)** | 7.6k | — | — | `terminal` | Terminal coding agent with an interactive TUI, a one-shot prompt mode, and a zsh plugin, working with many LLM providers |
-| 71 | **[Tencent/LoopForge](https://github.com/Tencent/LoopForge)** | 7.3k | — | — | `self-hosted` | Self-hosted team workspace that runs Claude Code, Codex, CodeBuddy, and other agent CLIs in Docker sandboxes via chat or SOPs |
+| 71 | **[Tencent/LoopForge](https://github.com/Tencent/LoopForge)** | 7.4k | — | — | `self-hosted` | Self-hosted team workspace that runs Claude Code, Codex, CodeBuddy, and other agent CLIs in Docker sandboxes via chat or SOPs |
 | 72 | **[get-bb/bb](https://github.com/get-bb/bb)** | 7.2k | — | — | `desktop` `web` `terminal` | Agentic IDE that drives Claude Code, Codex, Pi, and OpenCode from a desktop app, web app, CLI, or HTTP API |
 | 73 | **[Gaurav-Gosain/tuios](https://github.com/Gaurav-Gosain/tuios)** | 7.1k | — | — | `terminal` | Terminal multiplexer and tiling window manager that tracks coding agent state and can fan one prompt out to several agents |
 | 74 | **[olimorris/codecompanion.nvim](https://github.com/olimorris/codecompanion.nvim)** | 7.0k | — | — | `editor-plugin` | Neovim plugin for chatting with LLMs and driving CLI agents over ACP, with MCP support and many providers |
@@ -103,7 +103,7 @@ This ranking covers open-source AI developer tools with at least 1,000 GitHub st
 | 82 | **[gptme/gptme](https://github.com/gptme/gptme)** | 4.6k | — | — | `terminal` `web` `desktop` | Terminal agent that writes code, runs shell and Python, and browses the web, with any provider or local models |
 | 83 | **[MiniMax-AI/minimax-code](https://github.com/MiniMax-AI/minimax-code)** | 4.5k | — | — | `terminal` | MiniMax's terminal coding agent with a headless exec mode, ACP support, and custom OpenAI- or Anthropic-compatible providers |
 | 84 | **[zgsm-ai/costrict](https://github.com/zgsm-ai/costrict)** | 4.5k | — | — | `editor-plugin` | VS Code and JetBrains coding agent for enterprises, with a strict spec-first mode and private deployment |
-| 85 | **[vercel-labs/fx](https://github.com/vercel-labs/fx)** | 4.4k | — | — | `terminal` | Minimal native coding agent CLI, scriptable with fx ask and drivable from editors over ACP |
+| 85 | **[vercel-labs/fx](https://github.com/vercel-labs/fx)** | 4.5k | — | — | `terminal` | Minimal native coding agent CLI, scriptable with fx ask and drivable from editors over ACP |
 | 86 | **[dagger/container-use](https://github.com/dagger/container-use)** | 4.1k | — | — | `terminal` | Archived MCP server and CLI for isolated coding-agent environments |
 | 87 | **[zbirenbaum/copilot.lua](https://github.com/zbirenbaum/copilot.lua)** | 4.1k | — | — | `editor-plugin` | Lua rewrite of copilot.vim for Neovim, with a panel, inline suggestions and an API for other plugins |
 | 88 | **[twinnydotdev/twinny](https://github.com/twinnydotdev/twinny)** | 3.7k | — | — | `editor-plugin` | VS Code assistant for completion, chat, inline edits, and code review against local or self-hosted model servers |
