@@ -149,9 +149,10 @@ historical-significance exception.
 
 ## PR Review
 
-- Keep PRs to changes in `data/agents.yml` only (do not edit `README.md` or `data/history.jsonl`)
-- A maintainer reviews and merges changes to `data/agents.yml`.
-- A maintainer runs the local refresh command after merge to update ranking data.
+- Run `make update` after you change `data/agents.yml`. Include the generated `README.md`,
+  `data/history.jsonl`, and `data/metadata.json` in the same PR. Do not edit these files by hand.
+- Include a dated entry in `CHANGELOG.md` for each change.
+- A maintainer reviews the curated source and generated ranking together, then merges the PR.
 
 For local testing before opening a PR, see [LOCAL_DEV.md](./LOCAL_DEV.md). A tag
 or note change needs only `make build` — no GitHub token. Run `make test`

@@ -393,11 +393,10 @@ agents:
     description: "Self-hostable team workspace that assigns issues to Claude Code, Codex, OpenCode, and other coding agent CLIs across web and desktop"
     tags: [web, desktop, self-hosted, orchestration, community]
     notes: "ADE; source-available under the Multica License (Apache-2.0 with commercial SaaS restrictions)."
-  - owner: coollabsio
-    repo: jean
-    description: "Desktop app and self-hosted server that runs Claude Code, Codex, OpenCode, and other coding agents in parallel in git worktrees"
-    tags: [desktop, web, self-hosted, orchestration, mcp, community]
-    notes: "ADE; runs locally as a desktop app or remotely via headless jean-server."
+  - owner: google-research
+    repo: harness2
+    description: "Research framework that recursively improves coding-agent harnesses by proposing, running, and composing evidence-backed changes"
+    tags: [terminal, orchestration, research, vendor]
   - owner: BloopAI
     repo: vibe-kanban
     description: "Kanban board that plans and runs Claude Code, Codex, Gemini CLI and other coding agents in isolated git worktrees"
